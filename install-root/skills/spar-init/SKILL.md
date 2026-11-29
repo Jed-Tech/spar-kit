@@ -2,9 +2,9 @@
 name: spar-init
 description: >-
   After install or on demand, complete the repo-local spar-kit setup by checking
-  version freshness, AGENTS.md, .spar-kit/.local/tools.yaml, and
-  .gitignore hygiene; make safe repairs or recommendations, then finish with a
-  short handoff to spar-specify.
+  version freshness, relevant local tools, and AGENTS.md;
+  recommend tools and offer needed installs or updates, then finish with a short
+  handoff to spar-specify.
 ---
 
 # Init
@@ -16,10 +16,9 @@ Run after `spar-kit` is installed in a project, or when the user wants a setup c
 Work through these areas in order unless blocked:
 
 1. **Version check** - compare upstream `VERSION` to local `.spar-kit/VERSION`.
-2. **Tool verify-install-sync** - seed or update `.spar-kit/.local/tools.yaml`.
+2. **Tool assessment and recommendations** - check relevant local tools and offer needed installations or updates.
 3. **`AGENTS.md` recommendation** - encourage a short, effective `AGENTS.md` for lower token usage and clearer agent behavior.
-4. **`.gitignore` hygiene check** - recommend ignoring `.spar-kit/.local/` when needed.
-5. **Closeout** - a short summary and a recommendation to use `spar-specify`.
+4. **Closeout** - a short summary and a recommendation to use `spar-specify`.
 
 ---
 
@@ -43,29 +42,31 @@ When stale:
 
 ---
 
-## 2. Tool verify-install-sync
+## 2. Tool assessment and recommendations
 
-Use only `.spar-kit/.local/tools.yaml`.
+Assess tools relevant to the repository, operating system, and workflow. Summarize findings and recommendations in chat, and offer to install or update needed tools.
 
-### Tool state file
+### Tools to consider
 
-- Run checks across the full tool set and record missing tools.
-- If `.spar-kit/.local/tools.yaml` includes optional recommended tools, check and record their installation status as well.
-- Batch checks into one command when practical so the user is not prompted separately for each tool.
-- Continue checking the remaining tools even if one tool is missing or fails.
-- Capture `checked_at` in the same batched command when practical so the user is not prompted separately for the timestamp.
-- Prefer Node for cross-platform UTC timestamp generation: `new Date().toISOString().replace(/\.\d{3}Z$/, "Z")`.
-- Do not run a second timestamp command if the first timestamp capture succeeds.
-- If required tools are missing, install them automatically when your permissions allow.
-- Do not auto-install optional recommended tools unless the user explicitly asks.
-- Re-check tools that had install attempts, then communicate the final post-install result.
-- Preserve the existing `tools.yaml` structure and update entries in place.
-- For each tool entry, maintain `installed`, `version` (when available), and `reason` (when missing/failing) consistently.
-- Update `checked_at` once after the completed full pass.
-- Respect `when` rules (for example, `uv` when the repo uses Python tooling).
-- Missing optional recommended tools should be recorded with `installed: false` and a short `reason`, but should not be reported as blockers.
+| Tool | Purpose and relevance |
+| --- | --- |
+| `git` | Recommend for version control when working in a Git repository. |
+| `npm` | Recommend for the `npx @spar-kit/install` install path and repositories using npm tooling. |
+| `gh`, `glab`, `bb` | Recommend the forge CLI matching the repository host: `gh` for GitHub issues, PRs, and Actions; `glab` for GitLab issues, MRs, and pipelines; `bb` for Bitbucket workflows. |
+| `winget`, `brew` | Recommend `winget` on Windows or Homebrew (`brew`) on macOS when useful for installing or updating needed tools. |
+| `uv` | Recommend for Python package and environment management when the repository uses Python tooling. |
+| `rg` | Recommended optional tool for fast shell-based searching. |
+| `jq` | Optional tool for JSON-heavy workflows. |
+| `just` | Recommend based on repo justfile usage, for running repo-defined commands. |
 
-If `.spar-kit/.local/` cannot be written, summarize tool presence in chat instead.
+### Checks and offers
+
+- Use repository files, remotes, and command usage to select relevant tools from the table.
+- Run read-only availability and version checks for the selected tools, batching checks when practical. Continue checking the remaining relevant tools if one is missing or fails; distinguish missing tools from failed or unavailable checks.
+- Summarize actionable findings in chat, explaining each recommendation. Present optional tools as suggestions and identify missing tools needed for specific repository commands as prerequisites for those commands.
+- Offer to install missing relevant tools or update tools to meet repository requirements or resolve a concrete compatibility problem. Explain the tool and reason for each offer.
+- Use the user's authorization to carry out installations or updates. Honor authorization already given in the conversation; otherwise present the proposed action and ask before executing it.
+- After an authorized installation or update, re-check the affected tools and report the outcome, including anything still requiring user action.
 
 ---
 
@@ -85,28 +86,17 @@ If the user wants help optimizing `AGENTS.md`, keep the guidance brief and prese
 
 ---
 
-## 4. `.gitignore` hygiene check
-
-Treat `.gitignore` as a follow-up hygiene check, not part of install.
-
-- If this is a git repo, check whether `.spar-kit/.local/` is ignored.
-- If it is not ignored, recommend that the user add it as ignored.
-  - `.spar-kit/.local/`
-- Offer the exact line to add, then modify `.gitignore` only after explicit user consent.
-
----
-
-## 5. Closeout
+## 4. Closeout
 
 Keep the wrap-up short:
 
 - what was verified or fixed
 - what still needs user action, if anything
-- briefly confirm SPAR is ready, note any remaining user action, and recommend `spar-specify` for the next change
+- state whether SPAR is ready, note any remaining prerequisites or optional tool offers, and recommend `spar-specify` for the next change
 
 Example shape:
 
-SPAR initialization is complete. Verified version, `AGENTS.md` length, and tool state. You are ready to start utilizing SPAR-kit. Mention **`spar-specify`** when starting your next feature or change.
+SPAR initialization checks are complete. Checked version freshness and `AGENTS.md` length, assessed relevant local tools, and summarized recommendations and any remaining prerequisites. Mention **`spar-specify`** when starting your next feature or change.
 
 ---
 
@@ -116,7 +106,6 @@ Stop and ask when:
 
 - `.spar-kit/VERSION` cannot be checked and the repo-local SPAR bundle is obviously incomplete
 - `AGENTS.md` is missing or malformed and a safe repair source is not available; explain the issue with an enthusiastic, constructive recommendation for the safest next step
-- `.spar-kit/.local/tools.yaml` cannot be seeded and the local directory cannot be written
 
 Do not use destructive workarounds.
 
@@ -126,5 +115,5 @@ Initialization is complete when:
 
 - version check ran or was skipped with warning
 - `AGENTS.md` length was checked and a recommendation was given when useful
-- `.spar-kit/.local/tools.yaml` was updated or tool state was summarized
+- relevant tools were assessed and recommendations, install/update offers, and any remaining prerequisites were summarized
 - the closeout is short and points to `spar-specify`

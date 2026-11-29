@@ -22,7 +22,7 @@ Validation model for this Beta:
 - [X] Set root `VERSION` to the intended Beta1 release version.
 - [X] Create an npm account if needed.
 - [X] Enable npm 2FA for publishing.
-- [X] Run `npm login` from the release machine.
+- [X] Refresh npm authentication from the release machine with `npm login`.
 - [X] Run `just pack-prep`.
 - [X] Run `npm pack` and verify the tarball contents.
 - [X] Confirm the tarball includes the expected `install-root/`, `bin/`, and `lib/` files.
@@ -32,6 +32,17 @@ Validation model for this Beta:
 
 `just pack-prep` is the required prep step before `npm pack`. It syncs release version data from root `VERSION` into `install-root/.spar-kit/VERSION` and `package.json.version`, syncs skill asset templates from `templates/` into `install-root/skills/` where those assets exist, verifies the required install payload exists, and runs the current test suite.
 
+Prepared release **0.3.0** on 2026-11-29:
+
+- Artifact: `spar-kit-install-0.3.0.tgz` (32 files, 21,219 bytes), rebuilt and retested with the latest `install-root/AGENTS.md` edit.
+- `just pack-prep`: passed all 32 tests.
+- Artifact verification: all 32 packaged files match the current working tree, including all five skill files and the additional wording changes.
+- Packaged installer: all 27 fresh-install, upgrade, and repeat-install checks passed on Windows across nine target configurations.
+- `npm publish .\spar-kit-install-0.3.0.tgz --access public --dry-run`: passed.
+- Registry version check: published versions are 0.1.0 and 0.2.0; 0.3.0 is available.
+- npm authentication: `npm whoami` confirmed `jedtech` after login.
+- Manual sandbox test: the user confirmed the rebuilt package worked in `sparkitTest`.
+
 ## Phase 2: Installer And Policy Verification
 
 - [X] Verify `npx spar-kit install` works from a fresh test repo using the packaged artifact.
@@ -40,7 +51,9 @@ Validation model for this Beta:
 - [X] Verify `CLAUDE.md` exists in the payload and is treated as a managed SPAR file.
 - [X] Verify existing `justfile` is preserved.
 - [X] Verify `.spar-kit/VERSION` is managed and updateable.
-- [X] Verify `.spar-kit/.local/**` is never overwritten when files already exist.
+- [X] Verify upgrades preserve user-owned local files while refreshing managed guidance and skills (automated, Windows).
+- [X] Verify clean installs across supported targets receive the current shared payload (automated, Windows).
+- [X] Build and inspect the npm tarball, then test fresh installs and upgrades from the extracted package (0.3.0, Windows).
 - [X] Verify `specs/` scaffold files are installed while user-owned work folders are preserved by policy.
 - [X] Verify installer reporting includes installed targets.
 - [X] Verify installer reporting still matches the current success / notes / failure contract.
@@ -115,8 +128,8 @@ Validation model for this Beta:
 - [ ] Confirm all blocking pre-publish checklist items above are complete before `npm publish`.
 - [ ] Review known Beta1 limits and confirm they are acceptable for release.
 - [X] Confirm `just pack-prep` still passes before release.
-- [ ] Decide whether any final manual smoke test is needed before publish.
-- [ ] Confirm the npm package name is available on npm.
+- [X] Complete the final manual sandbox smoke test before publish (`sparkitTest`, user confirmed).
+- [X] Confirm the intended package version is available on npm (0.3.0).
 - [ ] Publish the package with `npm publish`.
 - [ ] If the package is scoped, publish with `npm publish --access public`.
 - [ ] Verify the package page appears on npm after publish.

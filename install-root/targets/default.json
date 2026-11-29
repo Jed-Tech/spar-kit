@@ -7,12 +7,6 @@
       "policy": "replace"
     },
     {
-      "from": ".spar-kit/.local/tools.yaml",
-      "to": ".spar-kit/.local/tools.yaml",
-      "kind": "file",
-      "policy": "seed_if_missing"
-    },
-    {
       "from": "specs",
       "to": "specs",
       "kind": "dir",

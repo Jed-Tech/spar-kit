@@ -1,14 +1,10 @@
 # Agent instructions
 
 <!-- spar-kit:start -->
-Check `.spar-kit/.local/tools.yaml` for available local tools (if not already in context). Prefer available tools when applicable.
-
 SPAR workflow:
-- This repo uses the SPAR workflow for non-trivial changes.
-- Start with `spar-specify` for any multi-file, user-facing, or unclear change. When unsure, default to `spar-specify`.
 - SPAR work is tracked in `specs/` (`active/` and `completed/`).
 - SPAR is the source of truth for planning, execution, and documentation.
-- When an active spec is complete, suggest running `spar-retain` to finalize documentation.
+- When an active spec is complete, suggest running `spar-retain` as part of closeout before proposing the release commit and push.
 
 Failure handling:
 - If an approach fails or is unclear, do not switch to a less ideal approach. Stop, explain the issue, offer options and ask before proceeding.

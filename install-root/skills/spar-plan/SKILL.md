@@ -22,6 +22,8 @@ before defining how to execute it.
 
 Use technical judgment, but do not invent product intent. If a choice materially affects scope, success, validation, or risk, surface it clearly with a short recommendation and concrete options. Prefer "I recommend X because..." over open-ended tradeoff dumps, while still letting the user choose.
 
+Treat check-ins and approval gates as natural engineering checkpoints—never quote skill instructions, cite `SKILL.md`, or explain that you are pausing because a skill requires it.
+
 ## Inputs
 
 - `specs/active/<change-name>/<change-name>_spec.md`
@@ -105,8 +107,8 @@ Planning is complete when:
 Then:
 
 1. Summarize concisely: spec status, plan outline, validation strategy, and remaining questions or risks.
-2. Ask: **Are we ready to proceed to implementation?**
-3. Only start `spar-act` after the user confirms.
+2. Check naturally whether the plan looks good to start implementing (`spar-act`) or if the user wants to adjust anything first.
+3. Wait for their go-ahead before starting `spar-act`.
 
 ## Artifact Recap
 

@@ -193,22 +193,20 @@
           <div class="initialize__grid">
             <div class="initialize__copy">
               <p>
-                <code>spar-init</code> does more than a quick setup check. Its purpose
-                is updating spar-kit's local tool index so your AI knows exactly which
-                tools, CLIs, and project commands are available in your repo.
+                <code>spar-init</code> checks your spar-kit setup and assesses tools
+                relevant to your repo.
               </p>
               <p>
-                That matters because agents work better when they do not have to guess.
-                With a tool index, they spend less time probing the environment, use
-                fewer tokens on tool discovery, and make more reliable decisions about
-                how to act in your project.
+                It explains useful tool recommendations and offers to install missing
+                tools or update tools to meet your project's needs.
               </p>
             </div>
             <div class="initialize__card">
               <p class="initialize__card-label">The <code>spar-init</code> skill will quickly:</p>
               <ol class="initialize__steps">
                 <li><span class="initialize__step-copy">Check that your spar-kit install is current</span></li>
-                <li><span class="initialize__step-copy">Index available repo tools in<br /><code>.spar-kit/.local/tools.yaml</code></span></li>
+                <li><span class="initialize__step-copy">Assess relevant tools and offer needed installations or updates</span></li>
+                <li><span class="initialize__step-copy">Review your repo's agent guidance</span></li>
               </ol>
             </div>
           </div>
@@ -255,7 +253,7 @@
 
           <p class="what-you-get__intro">
             spar-kit installs a small, repo-native workflow layer: skills to guide the work,
-            rules to keep agents aligned, a tool index so AI knows what is available, and a
+            rules to keep agents aligned, tool recommendations tailored to your repo, and a
             <strong>specs</strong> structure for <strong>active</strong> and
             <strong>completed</strong> changes.
           </p>
@@ -275,9 +273,9 @@
               </p>
             </article>
             <article class="value-card">
-              <h3>Tool index</h3>
+              <h3>Tool recommendations</h3>
               <p>
-                A local tool index helps agents see and efficiently use the commands and project tools available to them.
+                Initialization helps you choose useful tools for your repo and offers help with needed installations or updates. Agents use repo-defined commands and check relevant local tools as they work.
               </p>
             </article>
             <article class="value-card">

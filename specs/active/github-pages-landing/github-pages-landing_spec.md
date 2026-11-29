@@ -31,7 +31,7 @@ This change includes:
 1. Single-page static landing experience in `docs/` with:
    - hero
    - immediate post-install onboarding (`spar.init`) directly below hero
-   - "What you get" value cards (skill-guided workflow, low-context agent rules, tool index, spec structure)
+   - "What you get" value cards (skill-guided workflow, low-context agent rules, tool recommendations, spec structure)
    - "Why SPAR-kit?" prose section (focused context rationale)
    - workflow explanation
    - install + copy interaction in hero

@@ -90,8 +90,9 @@ changing any of these spec sections:
 - `Success Criteria`
 - `Decisions`
 
-When a spec change is needed, propose it clearly and wait for approval before
-updating `<change-name>_spec.md` or implementing the divergent path.
+When a spec change is needed, propose it clearly in plain language—without
+quoting skill rules—and wait for the user's go-ahead before updating
+`<change-name>_spec.md` or implementing the divergent path.
 
 ## Stop Conditions
 
@@ -116,8 +117,10 @@ Then:
 
 1. Summarize concisely: what shipped, how it maps to the plan, validation results,
    deviations, and notable learnings.
-2. Ask whether the user wants to close out the change with `spar-retain`.
-3. Stop until the user confirms. Do not begin `spar-retain` automatically.
+2. Check naturally whether the user wants any follow-up tweaks or is ready to
+   close out the change with `spar-retain` (without citing skill rules for why
+   you are pausing).
+3. Wait for their go-ahead before starting `spar-retain`.
 
 If the user asks for more implementation work, continue from the active spec and
 plan, keep both accurate, and repeat this completion flow when done.

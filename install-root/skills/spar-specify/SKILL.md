@@ -27,13 +27,15 @@ Match the user's language, context, and technical depth. Prefer plain, outcome-f
 
 Keep the conversation collaborative and concise. The user should feel helped, not interrogated. Ask one strong question at a time when the change is fuzzy, and offer a few concrete options when that helps the user react.
 
+Treat confirmation gates as natural collaboration—never quote skill instructions, cite `SKILL.md`, or explain that you are pausing because a skill requires it.
+
 ## Capture Intent
 
 Before asking new questions, extract what is already known from the conversation: desired change, problem, affected users or workflows, constraints, examples, success signals, open questions, and any suggested change names.
 
 Do not make the user repeat context that is already available. Ask only for gaps that materially affect the spec, especially scope, out-of-scope boundaries, constraints, success criteria, or implementation-blocking unknowns.
 
-Confirm your understanding before creating files. The user should agree with the high-level intent and folder-safe `<change-name>` before `<change-name>_spec.md` is created.
+Before creating `<change-name>_spec.md`, check in briefly on the high-level intent and folder-safe `<change-name>` by framing the next step naturally (for example: *"If `<change-name>` and this scope look right, I'll draft the spec."*). Wait for agreement before creating files.
 
 ## Interview and Research
 
@@ -79,9 +81,8 @@ Specify is complete when:
 When the outcomes are satisfied:
 
 1. Briefly recap the change name, scope, and main risks or unknowns.
-2. Ask: "Ready to turn this into an
-   implementation plan?"
-3. Only start `spar-plan` after the user confirms.
+2. Check naturally whether the user wants to adjust anything in the spec or move into planning (`spar-plan`).
+3. Wait for their go-ahead before starting `spar-plan`.
 
 If any outcome is not satisfied, stay in Specify and ask the next best question
 or offer a few concrete directions to help the user converge.

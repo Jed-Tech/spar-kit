@@ -67,8 +67,9 @@ Update `plan.md` so it remains a useful execution record.
 Identify broader documentation impact from the final spec, plan, implementation
 changes, and repo docs.
 
-If broader docs should change, propose concrete edits and ask for approval before
-applying them. Do not silently edit repo-wide documentation.
+If broader docs should change, propose the specific edits conversationally and
+wait for the user's go-ahead before applying them. Do not silently edit
+repo-wide documentation.
 
 If no broader documentation updates are warranted, say so briefly in the final
 summary so the user knows it was considered.
@@ -92,6 +93,9 @@ Stop and ask if:
 - Final behavior contradicts the spec in a way the user has not approved.
 - Broader documentation changes are needed but not yet approved.
 - A destination file already exists in `specs/completed/<change-name>/`.
+
+When pausing for any of these reasons, state the concrete issue directly rather
+than citing skill instructions.
 
 ## Completion
 

@@ -33,17 +33,15 @@ Choose the install type that matches the repo-local layout you want:
 
 After install, ask your agent to use `spar-init`
 
-`spar-init` does more than a quick setup check. Its purpose is updating SPAR-kit's
-local tool index so your AI knows exactly which tools, CLIs, and project commands
-are available in your repo.
-
-That matters because agents work better when they do not have to guess. With a tool
-index, they spend less time probing the environment, use fewer tokens on tool
-discovery, and make more reliable decisions about how to act in your project.
+`spar-init` checks your SPAR-kit setup and assesses tools relevant to your repo.
+It explains useful tool recommendations and offers to install missing tools or
+update tools to meet your project's needs.
 
 The `spar-init` skill will quickly:
+
 1. Check that your SPAR-kit install is current
-2. Index available repo tools in `.spar-kit/.local/tools.yaml`
+2. Assess relevant tools and offer needed installations or updates
+3. Review your repo's agent guidance
 
 Once that is done, start your first change with `spar-specify`.
 
@@ -67,7 +65,7 @@ SPAR-kit installs a small, repo-native workflow layer:
 
 - Skills to guide the work
 - Rules to keep agents aligned
-- A tool index so AI knows what is available
+- Tool recommendations tailored to your repo
 - A `specs/` structure for active and completed changes
 
 ### Skill-guided workflow
@@ -80,10 +78,11 @@ a heavy framework.
 Concise agent guidance keeps AI tools aligned to the SPAR workflow without flooding every
 session with instructions.
 
-### Tool index
+### Tool recommendations
 
-A local tool index helps agents see and efficiently use the commands and project tools
-available to them.
+Initialization helps you choose useful tools for your repo and offers help with
+needed installations or updates. Agents use repo-defined commands and check relevant
+local tools as they work.
 
 ### Spec structure
 

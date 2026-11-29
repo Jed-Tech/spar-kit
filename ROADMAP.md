@@ -70,7 +70,7 @@ v1 should build on the Beta foundation with stronger onboarding, clearer public-
 **v1 install strategy option (Option A - hybrid):**
 
 - Keep `npx spar-kit install` as the canonical bootstrap command.
-- Keep SPAR-specific repo bootstrap guarantees (`AGENTS.md`, `CLAUDE.md`, `.spar-kit/VERSION`, `.spar-kit/.local/`**, reporting contract) under `spar-kit` ownership.
+- Keep SPAR-specific repo bootstrap guarantees (`AGENTS.md`, `CLAUDE.md`, `.spar-kit/VERSION`, `specs/`, reporting contract) under `spar-kit` ownership.
 - Keep `install-root/targets/default.json` plus per-target configs as the installer contract for native target layouts.
 
 ---
@@ -100,7 +100,7 @@ Order reflects your stated priority: **skills → templates → `AGENTS.md` → 
 | 1     | **Skills**                  | Specify, Plan, Act, Retain—behavior, boundaries, and cross-references between phases.                                                                                                                                          |
 | 2     | **Templates**               | Ensure spec and plan templates match what the skills expect and make the workflow legible to adopters.                                                                                                                         |
 | 3     | `**AGENTS.md`**             | Single source of truth for “how to work in this repo” and how SPAR fits; keep in sync as skills and templates change.                                                                                                          |
-| 4     | **Tooling**                 | `justfile`, `.spar-kit/.local/tools.yaml`, checks or helpers—only what reduces friction for you and adopters.                                                                                                                  |
+| 4     | **Tooling**                 | Repo-defined commands, relevant tool recommendations, checks or helpers—only what reduces friction for you and adopters. |
 | 5     | **Install / copy path**     | Define one clear way to bring SPAR into a project for the supported agents, with as little guesswork as possible, using the target-config installer model and explicit agent flags where needed.                               |
 | 6     | **Beta README / docs**      | Friendly onboarding for invited adopters using the Beta-supported agents; links to docs and install steps.                                                                                                                     |
 | 7     | **v1 docs / GitHub Pages**  | Public-facing value prop, getting started, and compatibility notes once broader invitation begins.                                                                                                                             |

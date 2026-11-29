@@ -1,7 +1,7 @@
 # Claude instructions
 
 <!-- spar-kit:start -->
-Check `.spar-kit/.local/tools.yaml` for available local tools (if not already in context). Prefer available tools when applicable.
+Use repo-defined commands in `justfile` and repo scripts as the default approach. Check relevant local tools as needed for the task.
 
 SPAR workflow:
 - This repo uses the SPAR workflow for non-trivial changes.

@@ -36,7 +36,9 @@ The skill content is designed to stay portable across agent ecosystems, but disc
 - Claude Code installs use `.claude/skills/` plus `CLAUDE.md`
 - Cursor-native installs use `.cursor/skills/` plus `AGENTS.md`
 
-The installer applies a small policy vocabulary per asset rather than treating each top-level folder as uniform. For example, `.spar-kit/VERSION` is replaced from the package payload, `.spar-kit/.local/tools.yaml` is only seeded when missing, and `AGENTS.md` / `CLAUDE.md` use SPAR-managed block updates.
+The installer applies a small policy vocabulary per asset rather than treating each top-level folder as uniform. For example, `.spar-kit/VERSION` is replaced from the package payload, `specs/` receives managed scaffold files, and `AGENTS.md` / `CLAUDE.md` use SPAR-managed block updates. Existing user-owned files are preserved during upgrades.
+
+After installation, `spar-init` checks version freshness, assesses relevant local tools, and reviews agent guidance. Tool recommendations and offers for needed installations or updates are summarized in chat. Agent instructions prioritize repo-defined commands and relevant live tool checks.
 
 The `docs/` folder is the public-facing landing page for users. It is intended to be served as a static GitHub Pages website, giving users a lightweight entry point for install guidance, workflow explanation, and onboarding into the kit.
 
@@ -57,7 +59,7 @@ Publishing is driven from the root `VERSION` file. The repo treats that file as 
 
 For one-shot local testing of the packed tarball without adding it to a repo as a dependency, run the CLI from the tarball package directly:
 
-`npx --yes --package .\spar-kit-install-0.2.0.tgz spar-kit`
+`npx --yes --package .\spar-kit-install-0.3.0.tgz spar-kit`
 
 This is the local tarball equivalent of `npx @spar-kit/install`.
 

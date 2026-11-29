@@ -4,7 +4,7 @@
 import { strict as assert } from "node:assert";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { cp, mkdtemp, writeFile, mkdir, rm, readFile } from "node:fs/promises";
+import { cp, mkdtemp, writeFile, mkdir, rm, readFile, readdir, unlink } from "node:fs/promises";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -73,6 +73,18 @@ test("verifyInstallPayload fails when a required path is missing", async () => {
       assert.ok(e.message.includes("AGENTS.md"));
     }
     assert.ok(threw);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("verifyInstallPayload validates the current shared payload and version marker", async () => {
+  const dir = await makeFixtureRepo();
+  try {
+    assert.deepEqual(await readdir(join(dir, "install-root", ".spar-kit")), ["VERSION"]);
+    await verifyInstallPayload(dir);
+    await unlink(join(dir, "install-root", ".spar-kit", "VERSION"));
+    await assert.rejects(verifyInstallPayload(dir), /VERSION/);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }

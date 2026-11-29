@@ -55,7 +55,7 @@ test("clean install: repo-root layout matches payload (no install-root/ dir)", a
 
     const agents = await readFile(join(dir, "AGENTS.md"), "utf8");
     assert.match(agents, /<!--\s*spar-kit:start\s*-->/);
-    assert.match(agents, /spar-specify/);
+    assert.equal(agents, await readPayload("AGENTS.md"));
 
     assert.equal(await pathExists(join(dir, "justfile")), false);
 
@@ -63,14 +63,7 @@ test("clean install: repo-root layout matches payload (no install-root/ dir)", a
     const payloadV = await readPayload(join(".spar-kit", "VERSION"));
     assert.equal(v.trim(), payloadV.trim());
 
-    const tools = await readFile(join(dir, ".spar-kit", ".local", "tools.yaml"), "utf8");
-    assert.match(tools, /core_cli:/);
-    const coreTools = tools.slice(tools.indexOf("core_cli:"), tools.indexOf("optional_cli:"));
-    assert.doesNotMatch(coreTools, /name: just/);
-    assert.match(tools, /optional_cli:/);
-    assert.match(tools, /name: just/);
-    assert.match(tools, /name: rg/);
-    assert.match(tools, /name: jq/);
+    assert.deepEqual(await readdir(join(dir, ".spar-kit")), ["VERSION"]);
 
     await readFile(join(dir, "specs", "README.md"), "utf8");
     assert.ok(await pathExists(join(dir, "specs", "active", ".gitkeep")));
@@ -145,6 +138,64 @@ test("multi-target install: Claude and Cursor layouts both materialize when both
   }
 });
 
+const lifecycleTargets = [
+  [], ["codex"], ["claude"], ["cursor"], ["copilot"],
+  ["windsurf"], ["gemini"], ["opencode"], ["claude", "cursor"],
+];
+
+for (const targets of lifecycleTargets) {
+  test(`target lifecycle: ${targets.join(" + ") || "general"}`, async () => {
+    const dir = await mktemp("spar-lifecycle-");
+    const surfaces = (targets.length ? targets : ["general"]).map((target) => ({
+      instruction: target === "claude" ? "CLAUDE.md" : "AGENTS.md",
+      skills: target === "claude" ? ".claude/skills" : target === "cursor" ? ".cursor/skills" : ".agents/skills",
+    }));
+    try {
+      await runInstall({ targetDir: dir, targets });
+      assert.deepEqual(await readdir(join(dir, ".spar-kit")), ["VERSION"]);
+      for (const { instruction, skills } of surfaces) {
+        assert.equal(await readFile(join(dir, instruction), "utf8"), await readPayload(instruction));
+        for (const skill of ["spar-init", "spar-specify", "spar-plan", "spar-act", "spar-retain"]) {
+          assert.equal(
+            await readFile(join(dir, skills, skill, "SKILL.md"), "utf8"),
+            await readPayload(join("skills", skill, "SKILL.md")),
+          );
+        }
+        await writeFile(join(dir, instruction), "<!-- spar-kit:start -->\nCheck .spar-kit/.local/tools.yaml\n<!-- spar-kit:end -->\n\n# User guidance\nKeep this content.\n", "utf8");
+        await writeFile(join(dir, skills, "spar-init", "SKILL.md"), "old init\n", "utf8");
+        await mkdir(join(dir, skills, "user-custom"), { recursive: true });
+        await writeFile(join(dir, skills, "user-custom", "SKILL.md"), "custom skill\n", "utf8");
+      }
+      await mkdir(join(dir, ".spar-kit", ".local"), { recursive: true });
+      const legacy = "custom: preserved\n";
+      await writeFile(join(dir, ".spar-kit", ".local", "tools.yaml"), legacy, "utf8");
+      await writeFile(join(dir, ".spar-kit", "VERSION"), "0.0.0-legacy\n", "utf8");
+
+      const { warnings } = await runInstall({ targetDir: dir, targets });
+      assert.deepEqual(warnings, []);
+      assert.equal(await readFile(join(dir, ".spar-kit", ".local", "tools.yaml"), "utf8"), legacy);
+      assert.equal(await readFile(join(dir, ".spar-kit", "VERSION"), "utf8"), await readPayload(".spar-kit/VERSION"));
+      const snapshots = [];
+      for (const { instruction, skills } of surfaces) {
+        const content = await readFile(join(dir, instruction), "utf8");
+        const expectedBlock = (await readPayload(instruction)).match(/<!-- spar-kit:start -->[\s\S]*?<!-- spar-kit:end -->/)[0];
+        assert.ok(content.includes(expectedBlock));
+        assert.ok(content.includes("# User guidance\nKeep this content."));
+        assert.equal((content.match(/<!-- spar-kit:start -->/g) || []).length, 1);
+        assert.equal(await readFile(join(dir, skills, "spar-init", "SKILL.md"), "utf8"), await readPayload("skills/spar-init/SKILL.md"));
+        assert.equal(await readFile(join(dir, skills, "user-custom", "SKILL.md"), "utf8"), "custom skill\n");
+        snapshots.push(content);
+      }
+      await runInstall({ targetDir: dir, targets });
+      for (const [i, { instruction }] of surfaces.entries()) {
+        assert.equal(await readFile(join(dir, instruction), "utf8"), snapshots[i]);
+      }
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+}
+
 test("reinstall: AGENTS.md SPAR block is idempotent (no duplicate markers)", async () => {
   const dir = await mktemp("spar-agents-");
   try {
@@ -178,16 +229,13 @@ test("reinstall: existing justfile is ignored by SPAR-kit; managed VERSION still
   }
 });
 
-test("reinstall: .spar-kit/.local/tools.yaml preserved; VERSION still from payload", async () => {
+test("reinstall: user-owned local file preserved; VERSION still from payload", async () => {
   const dir = await mktemp("spar-local-");
   try {
     await mkdir(join(dir, ".spar-kit", ".local"), { recursive: true });
     await writeFile(join(dir, ".spar-kit", ".local", "tools.yaml"), "custom: preserved\n", "utf8");
     const { warnings } = await runInstall({ targetDir: dir });
-    assert.ok(
-      warnings.some((w) => w.includes("tools.yaml") && w.includes("Preserved")),
-      "expected tools.yaml preservation warning",
-    );
+    assert.deepEqual(warnings, []);
     const local = await readFile(join(dir, ".spar-kit", ".local", "tools.yaml"), "utf8");
     assert.equal(local, "custom: preserved\n");
 

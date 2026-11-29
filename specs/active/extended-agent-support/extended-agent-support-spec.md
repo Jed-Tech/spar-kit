@@ -177,7 +177,7 @@ Target config entries should not only describe source and destination. They shou
 This is required because repo assets already have mixed ownership rules. For example:
 
 - `.spar-kit/VERSION` should be replaced
-- `.spar-kit/.local/tools.yaml` should be seeded only when missing
+- `specs/` should receive managed scaffold files while preserving user work
 - `AGENTS.md` and `CLAUDE.md` should use managed-block logic
 
 That means policy must be defined per file or managed subtree entry, not only by parent directory.
@@ -297,8 +297,6 @@ Current expected mappings include:
   - `managed_block`
 - `.spar-kit/VERSION`
   - `replace`
-- `.spar-kit/.local/tools.yaml`
-  - `seed_if_missing`
 - `specs/`
   - `replace_managed_children`
 
