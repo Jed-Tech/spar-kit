@@ -32,16 +32,17 @@ Validation model for this Beta:
 
 `just pack-prep` is the required prep step before `npm pack`. It syncs release version data from root `VERSION` into `install-root/.spar-kit/VERSION` and `package.json.version`, syncs skill asset templates from `templates/` into `install-root/skills/` where those assets exist, verifies the required install payload exists, and runs the current test suite.
 
-Prepared release **0.3.0** on 2026-11-29:
+Published release **0.3.0** on 2026-11-29:
 
 - Artifact: `spar-kit-install-0.3.0.tgz` (32 files, 21,219 bytes), rebuilt and retested with the latest `install-root/AGENTS.md` edit.
 - `just pack-prep`: passed all 32 tests.
 - Artifact verification: all 32 packaged files match the current working tree, including all five skill files and the additional wording changes.
 - Packaged installer: all 27 fresh-install, upgrade, and repeat-install checks passed on Windows across nine target configurations.
 - `npm publish .\spar-kit-install-0.3.0.tgz --access public --dry-run`: passed.
-- Registry version check: published versions are 0.1.0 and 0.2.0; 0.3.0 is available.
+- Registry verification: 0.3.0 is published as `latest`, and its integrity matches the tested tarball.
 - npm authentication: `npm whoami` confirmed `jedtech` after login.
 - Manual sandbox test: the user confirmed the rebuilt package worked in `sparkitTest`.
+- Public npm smoke test: a fresh-cache install of `@spar-kit/install@0.3.0` from an isolated temporary repo passed; the installed version, instructions, and initialization skill match the release.
 
 ## Phase 2: Installer And Policy Verification
 
@@ -130,13 +131,13 @@ Prepared release **0.3.0** on 2026-11-29:
 - [X] Confirm `just pack-prep` still passes before release.
 - [X] Complete the final manual sandbox smoke test before publish (`sparkitTest`, user confirmed).
 - [X] Confirm the intended package version is available on npm (0.3.0).
-- [ ] Publish the package with `npm publish`.
-- [ ] If the package is scoped, publish with `npm publish --access public`.
-- [ ] Verify the package page appears on npm after publish.
+- [X] Publish the package with `npm publish`.
+- [X] If the package is scoped, publish with `npm publish --access public`.
+- [X] Verify the published version, `latest` tag, and tarball integrity from npm.
 
 ## Phase 8: Post-Publish Testing (Before Announcements)
 
-- [ ] Run post-publish smoke test from npm (`npx spar-kit@latest install`) in a fresh test repo.
+- [X] Run post-publish smoke test from npm (`npx --yes --package @spar-kit/install@0.3.0 spar-kit`) in a fresh test repo.
 - [ ] Confirm install behavior on macOS using the published npm package.
 - [ ] Confirm install behavior on Linux using the published npm package.
 - [ ] Gather first beta-tester feedback from at least one non-directly-validated agent target.
