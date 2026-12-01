@@ -2,9 +2,9 @@
 name: spar-init
 description: >-
   After install or on demand, complete the repo-local spar-kit setup by checking
-  version freshness, relevant local tools, and AGENTS.md;
-  recommend tools and offer needed installs or updates, then finish with a short
-  handoff to spar-specify.
+  version freshness, relevant local tools, and platform instruction files
+  (AGENTS.md, CLAUDE.md, GEMINI.md); recommend tools and offer needed installs or
+  updates, then finish with a short handoff to spar-specify.
 ---
 
 # Init
@@ -17,7 +17,7 @@ Work through these areas in order unless blocked:
 
 1. **Version check** - compare upstream `VERSION` to local `.spar-kit/VERSION`.
 2. **Tool assessment and recommendations** - check relevant local tools and offer needed installations or updates.
-3. **`AGENTS.md` recommendation** - encourage a short, effective `AGENTS.md` for lower token usage and clearer agent behavior.
+3. **Platform instruction file check** - check present supported instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) for SPAR guidance and concise length for lower token usage and clearer agent behavior.
 4. **Closeout** - a short summary and a recommendation to use `spar-specify`.
 
 ---
@@ -70,19 +70,22 @@ Assess tools relevant to the repository, operating system, and workflow. Summari
 
 ---
 
-## 3. `AGENTS.md` recommendation
+## 3. Platform instruction file check
 
-`AGENTS.md` includes a brief description of how to use spar-kit. That guidance is essential and should be kept.
+Supported platform instruction files are `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md`. Each installed file includes a brief description of how to use spar-kit. That guidance is essential and should be kept.
 
-Check how many lines `AGENTS.md` contains. If it is longer than 60 lines, give this lightweight recommendation (using natural language):
+Check which of `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` exist at the repository root:
 
-- shorter `AGENTS.md` files are usually better for agent focus and lower token usage
-- keep instructions crisp, specific, non-redundant, and relevant to most agent communications.
-- avoid turning `AGENTS.md` into a long instruction list.
+- If **none** of the supported instruction files exist, trigger the stop condition below.
+- For **every** supported instruction file that exists:
+  - Verify that it includes the SPAR guidance (for example, the `<!-- spar-kit:start -->` ... `<!-- spar-kit:end -->` block). If a present file is missing SPAR guidance or has malformed markers, flag it and recommend repairing it or rerunning `npx @spar-kit/install`.
+  - Check how many lines the file contains. If it is longer than 60 lines, give this lightweight recommendation (using natural language):
+    - shorter instruction files are usually better for agent focus and lower token usage
+    - keep instructions crisp, specific, non-redundant, and relevant to most agent communications.
+    - avoid turning instruction files into a long instruction list.
+  - If any checked file is longer than 60 lines, surface this recommendation when found instead of saving it only for closeout, and ask whether the user wants help trimming it.
 
-If `AGENTS.md` is longer than 60 lines, surface this recommendation when found instead of saving it only for closeout, and ask whether the user wants help trimming it.
-
-If the user wants help optimizing `AGENTS.md`, keep the guidance brief and preserve the intended SPAR instructions.
+If the user wants help optimizing any instruction file, keep the guidance brief and preserve the intended SPAR instructions.
 
 ---
 
@@ -96,7 +99,7 @@ Keep the wrap-up short:
 
 Example shape:
 
-SPAR initialization checks are complete. Checked version freshness and `AGENTS.md` length, assessed relevant local tools, and summarized recommendations and any remaining prerequisites. Mention **`spar-specify`** when starting your next feature or change.
+SPAR initialization checks are complete. Checked version freshness and platform instruction files, assessed relevant local tools, and summarized recommendations and any remaining prerequisites. Mention **`spar-specify`** when starting your next feature or change.
 
 ---
 
@@ -105,7 +108,7 @@ SPAR initialization checks are complete. Checked version freshness and `AGENTS.m
 Stop and ask when:
 
 - `.spar-kit/VERSION` cannot be checked and the repo-local SPAR bundle is obviously incomplete
-- `AGENTS.md` is missing or malformed and a safe repair source is not available; explain the issue with an enthusiastic, constructive recommendation for the safest next step
+- None of the supported platform instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) exist, or a present instruction file is malformed and a safe repair source is not available; explain the issue with an enthusiastic, constructive recommendation for the safest next step
 
 Do not use destructive workarounds.
 
@@ -114,6 +117,6 @@ Do not use destructive workarounds.
 Initialization is complete when:
 
 - version check ran or was skipped with warning
-- `AGENTS.md` length was checked and a recommendation was given when useful
+- present supported platform instruction files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`) were checked for SPAR guidance and length, and recommendations were given when useful
 - relevant tools were assessed and recommendations, install/update offers, and any remaining prerequisites were summarized
 - the closeout is short and points to `spar-specify`
