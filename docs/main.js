@@ -1,8 +1,20 @@
+const BASE_COMMAND = "npx @spar-kit/install";
+const TARGET_ORDER = ["default", "claude", "gemini", "cursor"];
+const TARGET_SKILLS = {
+  default: ".agents/skills/",
+  claude: ".claude/skills/",
+  gemini: ".agents/skills/",
+  cursor: ".cursor/skills/",
+};
+
 const statusNode = document.getElementById("copy-status");
 const installCommandNode = document.getElementById("install-command");
-const installGuidanceNode = document.getElementById("install-guidance");
-const installOptionNodes = document.querySelectorAll("[data-install-option]");
-const moreTargetsNode = document.querySelector(".more-targets");
+const summaryNode = document.getElementById("install-summary");
+const defaultGroupNode = document.querySelector("[data-default-group]");
+const targetButtons = Array.from(document.querySelectorAll("[data-target]"));
+const moreBadgesButton = document.querySelector("[data-more-badges]");
+const extraBadges = Array.from(document.querySelectorAll("[data-extra-badge]"));
+const copyButton = document.querySelector("[data-copy-target]");
 
 function selectNodeText(node) {
   if (!node) {
@@ -10,7 +22,6 @@ function selectNodeText(node) {
   }
 
   const selection = window.getSelection();
-
   if (!selection) {
     return;
   }
@@ -27,37 +38,73 @@ function announceStatus(message) {
   }
 
   statusNode.textContent = "";
-
   window.setTimeout(() => {
     statusNode.textContent = message;
   }, 40);
 }
 
-function setInstallOption(activeButton) {
-  if (!activeButton || !installCommandNode) {
+function renderInstallState({ announce = false } = {}) {
+  if (!installCommandNode) {
     return;
   }
 
-  const command = activeButton.getAttribute("data-command") || "";
-  const description = activeButton.getAttribute("data-description") || "";
-
-  installOptionNodes.forEach((button) => {
-    const isActive = button === activeButton;
-    button.setAttribute("aria-pressed", String(isActive));
-    button.classList.toggle("is-selected", isActive);
+  const active = TARGET_ORDER.filter((flag) => {
+    const button = targetButtons.find((b) => b.dataset.target === flag);
+    return button && button.getAttribute("aria-pressed") === "true";
   });
 
-  installCommandNode.textContent = command;
+  const emitFlags =
+    active.length === 0 || (active.length === 1 && active[0] === "default")
+      ? []
+      : active;
 
-  if (installGuidanceNode) {
-    installGuidanceNode.textContent = description;
+  installCommandNode.replaceChildren(
+    BASE_COMMAND,
+    ...emitFlags.flatMap((flag) => [
+      " ",
+      Object.assign(document.createElement("span"), {
+        className: "command-card__flag",
+        textContent: `--${flag}`,
+      }),
+    ]),
+  );
+
+  if (defaultGroupNode) {
+    const defaultActive = active.includes("default") || active.length === 0;
+    defaultGroupNode.classList.toggle("is-inactive", !defaultActive);
   }
 
-  if (moreTargetsNode && !moreTargetsNode.contains(activeButton)) {
-    moreTargetsNode.open = false;
+  if (summaryNode) {
+    const effective = active.length === 0 ? ["default"] : active;
+    const skillDirs = [...new Set(effective.map((flag) => TARGET_SKILLS[flag]))];
+    const prefix =
+      active.length === 0
+        ? "Nothing selected — falls back to Default: "
+        : "Installs skills to: ";
+
+    const nodes = [prefix];
+    skillDirs.forEach((dir, idx) => {
+      if (idx > 0) {
+        const sep = document.createElement("span");
+        sep.className = "summary-sep";
+        sep.textContent = "|";
+        sep.setAttribute("aria-hidden", "true");
+        nodes.push(sep);
+      }
+      const code = document.createElement("code");
+      code.textContent = dir;
+      nodes.push(code);
+    });
+    summaryNode.replaceChildren(...nodes);
   }
 
-  announceStatus(`Install target set to ${activeButton.textContent || "selected option"}.`);
+  if (copyButton) {
+    copyButton.textContent = copyButton.getAttribute("data-default-label") || "Copy";
+  }
+
+  if (announce) {
+    announceStatus(`Install command updated to ${installCommandNode.textContent}`);
+  }
 }
 
 async function copyText(button) {
@@ -70,7 +117,7 @@ async function copyText(button) {
     return;
   }
 
-  const text = target.textContent || "";
+  const text = target.textContent || BASE_COMMAND;
 
   try {
     await navigator.clipboard.writeText(text);
@@ -82,6 +129,7 @@ async function copyText(button) {
       button.textContent = defaultLabel;
     }, 1800);
   } catch {
+    selectNodeText(target);
     button.textContent = "Press Ctrl+C";
     announceStatus("Copy failed. Select the command and copy it manually.");
 
@@ -92,17 +140,30 @@ async function copyText(button) {
   }
 }
 
-document.querySelectorAll("[data-copy-target]").forEach((button) => {
+targetButtons.forEach((button) => {
   button.addEventListener("click", () => {
-    copyText(button);
+    const next = button.getAttribute("aria-pressed") !== "true";
+    button.setAttribute("aria-pressed", String(next));
+    renderInstallState({ announce: true });
   });
 });
 
-installOptionNodes.forEach((button) => {
-  button.addEventListener("click", () => {
-    setInstallOption(button);
+if (moreBadgesButton) {
+  moreBadgesButton.addEventListener("click", () => {
+    const open = moreBadgesButton.getAttribute("aria-expanded") !== "true";
+    moreBadgesButton.setAttribute("aria-expanded", String(open));
+    extraBadges.forEach((badge) => {
+      badge.hidden = !open;
+    });
+    moreBadgesButton.textContent = open ? "Show less" : `+ ${extraBadges.length} more`;
   });
-});
+}
+
+if (copyButton) {
+  copyButton.addEventListener("click", () => {
+    copyText(copyButton);
+  });
+}
 
 if (installCommandNode) {
   installCommandNode.addEventListener("click", () => {
@@ -118,3 +179,5 @@ if (installCommandNode) {
     }
   });
 }
+
+renderInstallState();

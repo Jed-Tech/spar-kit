@@ -1,0 +1,922 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>spar-kit — Install Section Mockups</title>
+  <link rel="stylesheet" href="../../../docs/css/landing.css">
+  <style>
+    html {
+      background: var(--bg);
+      color-scheme: dark;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    .mock-shell {
+      position: relative;
+      z-index: 1;
+      width: min(50rem, calc(100% - 2rem));
+      margin-inline: auto;
+      padding-block: clamp(1.75rem, 5vw, 3.5rem) 4rem;
+    }
+
+    .mock-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .mock-header h1 {
+      max-width: none;
+      margin-top: 0.75rem;
+      font-size: clamp(1.85rem, 4.5vw, 2.8rem);
+    }
+
+    .mock-subtitle {
+      margin: 0.45rem 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .mock-switcher {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.35rem;
+      margin-top: 1.35rem;
+      padding: 0.35rem;
+      border: 1px solid var(--surface-border);
+      border-radius: 1rem;
+      background: rgba(14, 10, 9, 0.85);
+    }
+
+    .mock-switcher button {
+      min-height: 2.75rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid transparent;
+      border-radius: 0.7rem;
+      background: transparent;
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.88rem;
+      line-height: 1.25;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+
+    .mock-switcher button:hover {
+      background: rgba(255, 194, 144, 0.08);
+      color: var(--text);
+    }
+
+    .mock-switcher button[aria-pressed="true"] {
+      border-color: rgba(255, 210, 173, 0.32);
+      background: rgba(230, 162, 111, 0.16);
+      color: var(--accent-strong);
+      font-weight: 600;
+    }
+
+    .mock-variant-note {
+      margin: 0.85rem 0 1.25rem;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+    }
+
+    /* Shared hero command card foundation (matches docs/css/landing.css) */
+    .hero-card {
+      padding: 1.25rem;
+      border: 1px solid rgba(255, 215, 186, 0.18);
+      border-radius: calc(var(--radius-lg) - 8px);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.025)),
+        rgba(22, 16, 14, 0.9);
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-card__title {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .hero-card__req {
+      margin: 0;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      white-space: nowrap;
+    }
+
+    .cmd-bar {
+      display: flex;
+      align-items: stretch;
+      gap: 0.65rem;
+    }
+
+    .cmd-bar__code {
+      flex: 1;
+      min-width: 0;
+      padding: 0.95rem 1.05rem;
+      border: 1px solid rgba(255, 223, 199, 0.14);
+      border-radius: var(--radius-md);
+      background: rgba(8, 6, 5, 0.55);
+      color: #fffaf5;
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      line-height: 1.4;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      cursor: text;
+      user-select: all;
+    }
+
+    .cmd-bar__flag {
+      color: var(--accent-strong);
+      white-space: nowrap;
+    }
+
+    .cmd-bar__copy {
+      flex: 0 0 auto;
+      min-width: 5.75rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid rgba(255, 226, 203, 0.18);
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .cmd-bar__copy:hover,
+    .cmd-bar__copy:focus-visible {
+      transform: translateY(-1px);
+      background: rgba(255, 194, 144, 0.18);
+      border-color: rgba(255, 210, 173, 0.32);
+    }
+
+    /* Compatibility strip (V1 prose + V2/V3 informational brand badges) */
+    .compat-block {
+      margin-top: 0.95rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .compat-label {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .compat-toggle {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 0.3rem;
+      padding: 0.14rem 0.52rem;
+      border: 1px solid rgba(255, 210, 173, 0.22);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 194, 144, 0.08);
+      color: var(--accent-strong);
+      font: inherit;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .compat-toggle:hover,
+    .compat-toggle:focus-visible {
+      background: rgba(255, 194, 144, 0.18);
+      border-color: rgba(255, 210, 173, 0.4);
+    }
+
+    .compat-extra {
+      margin-top: 0.45rem;
+      color: var(--text-dim);
+      font-size: 0.84rem;
+    }
+
+    /* V2 & V3: Quiet informational brand badges */
+    .compat-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+
+    .compat-badges-row .compat-toggle {
+      margin-left: 0;
+      padding: 0.24rem 0.6rem;
+    }
+
+    /* V4: Default pill paired directly with what it covers */
+    .default-group {
+      margin-top: 0.95rem;
+    }
+
+    .default-group__top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .default-group__verb {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .default-group.is-inactive .compat-badges-row {
+      opacity: 0.42;
+      transition: opacity 160ms ease;
+    }
+
+    .default-group .compat-badges-row {
+      margin-top: 0.55rem;
+      transition: opacity 160ms ease;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      padding: 0.24rem 0.6rem;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      line-height: 1.25;
+      user-select: none;
+    }
+
+    .brand-badge--extra {
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text-dim);
+    }
+
+    .brand-icon {
+      width: 0.9rem;
+      height: 0.9rem;
+      flex: 0 0 auto;
+      opacity: 0.88;
+    }
+
+    /* Multi-select pills */
+    .pill-section {
+      margin-top: 1rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--surface-border);
+    }
+
+    .pill-section__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.25rem 0.75rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .pill-section__label {
+      margin: 0;
+      color: var(--text-dim);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .pill-section__hint {
+      margin: 0;
+      color: var(--text-dim);
+      font-size: 0.8rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .target-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-height: 2.35rem;
+      padding: 0.42rem 0.85rem;
+      border: 1px solid rgba(255, 226, 203, 0.15);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.88rem;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .target-pill:hover,
+    .target-pill:focus-visible {
+      color: var(--text);
+      background: rgba(255, 194, 144, 0.11);
+      border-color: rgba(255, 210, 173, 0.28);
+    }
+
+    .target-pill__check {
+      display: inline-grid;
+      place-items: center;
+      width: 1rem;
+      height: 1rem;
+      border: 1px solid rgba(255, 226, 203, 0.3);
+      border-radius: 999px;
+      font-size: 0.7rem;
+      line-height: 1;
+      color: transparent;
+      transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+    }
+
+    .target-pill[aria-pressed="true"] {
+      color: #1f1510;
+      border-color: rgba(255, 220, 194, 0.55);
+      background: linear-gradient(135deg, #ffd8b7, #e9a673);
+      box-shadow: 0 8px 24px rgba(230, 162, 111, 0.16);
+      font-weight: 500;
+    }
+
+    .target-pill[aria-pressed="true"] .target-pill__check {
+      border-color: rgba(31, 21, 16, 0.35);
+      background: rgba(31, 21, 16, 0.16);
+      color: #1f1510;
+    }
+
+    .target-pill[aria-pressed="true"] .brand-icon {
+      opacity: 0.95;
+    }
+
+    /* V3: Brand-first typography + muted secondary / file cues inside pills */
+    .target-pill__brand {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .target-pill__sub {
+      color: var(--text-dim);
+      font-weight: 400;
+    }
+
+    .target-pill__cue {
+      padding: 0.12rem 0.42rem;
+      border-radius: 0.45rem;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-dim);
+      font-family: var(--mono-font);
+      font-size: 0.73rem;
+      font-weight: 400;
+    }
+
+    .target-pill[aria-pressed="true"] .target-pill__brand {
+      color: #1f1510;
+    }
+
+    .target-pill[aria-pressed="true"] .target-pill__sub {
+      color: rgba(31, 21, 16, 0.72);
+    }
+
+    .target-pill[aria-pressed="true"] .target-pill__cue {
+      background: rgba(31, 21, 16, 0.14);
+      color: rgba(31, 21, 16, 0.85);
+    }
+
+    .summary-line {
+      margin: 0.8rem 0 0;
+      color: var(--text-dim);
+      font-size: 0.84rem;
+      line-height: 1.55;
+    }
+
+    .summary-line code {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+    }
+
+    .summary-sep {
+      display: inline-block;
+      margin-inline: 0.5rem;
+      color: rgba(255, 210, 173, 0.35);
+    }
+
+    @media (max-width: 680px) {
+      .mock-switcher {
+        grid-template-columns: 1fr;
+      }
+
+      .cmd-bar {
+        flex-direction: column;
+      }
+
+      .cmd-bar__copy {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reusable monochrome inline SVG brand marks -->
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="icon-copilot" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M8 2.2c-2.6 0-4.6 1.1-5.5 2.9-.4.8-.6 1.7-.6 2.6v1.8c0 1.4 1 2.6 2.4 2.9l1.3.3c1 .2 2-.4 2.3-1.4l.1-.3.1.3c.3 1 1.3 1.6 2.3 1.4l1.3-.3c1.4-.3 2.4-1.5 2.4-2.9V7.7c0-.9-.2-1.8-.6-2.6C12.6 3.3 10.6 2.2 8 2.2zm-2.5 4.4c1 0 1.8.8 1.8 1.8s-.8 1.8-1.8 1.8-1.8-.8-1.8-1.8.8-1.8 1.8-1.8zm5 0c1 0 1.8.8 1.8 1.8s-.8 1.8-1.8 1.8-1.8-.8-1.8-1.8.8-1.8 1.8-1.8z"/>
+    </symbol>
+    <symbol id="icon-codex" viewBox="0 0 16 16">
+      <path fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" d="M8 1.8 13.2 4.8v6.4L8 14.2 2.8 11.2V4.8L8 1.8z"/>
+      <path fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" d="M5.6 6.4 7.6 8 5.6 9.6M8.6 9.6h2"/>
+    </symbol>
+    <symbol id="icon-cursor" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M8 1.3 13.8 4.65v6.7L8 14.7 2.2 11.35v-6.7L8 1.3zm0 1.55L3.6 5.4v5.2L8 13.15 12.4 10.6V5.4L8 2.85z"/>
+      <path fill="currentColor" d="M8 3.6 11.8 5.8 8 8 4.2 5.8 8 3.6z" opacity="0.75"/>
+      <path fill="currentColor" d="M8 8l3.8-2.2v4.4L8 12.4V8z" opacity="0.45"/>
+    </symbol>
+    <symbol id="icon-antigravity" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M8 1.6 13.5 13.6h-2.3l-1.2-2.7H6l-1.2 2.7H2.5L8 1.6zm0 4L6.7 8.9h2.6L8 5.6z"/>
+    </symbol>
+    <symbol id="icon-claude" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M8 1.2l1.1 4.6 3.7-2.9-2.2 4.2 4.6.9-4.6.9 2.2 4.2-3.7-2.9L8 14.8l-1.1-4.6-3.7 2.9 2.2-4.2-4.6-.9 4.6-.9-2.2-4.2 3.7 2.9L8 1.2z"/>
+    </symbol>
+    <symbol id="icon-gemini" viewBox="0 0 16 16">
+      <path fill="currentColor" d="M8 1.2c.6 3.5 3.3 6.2 6.8 6.8-3.5.6-6.2 3.3-6.8 6.8-.6-3.5-3.3-6.2-6.8-6.8 3.5-.6 6.2-3.3 6.8-6.8z"/>
+    </symbol>
+  </svg>
+
+  <main class="mock-shell">
+    <header class="mock-header">
+      <div class="brand-mark" aria-label="spar-kit">
+        <span class="brand-mark__glyph">SPAR</span><span class="brand-mark__name">kit</span>
+      </div>
+      <h1>Install Hero Card — Brand Recognition</h1>
+      <p class="mock-subtitle">
+        Comparing Option 1 baseline against monochrome brand icons, quiet Default badges, and brand-first add-on pills.
+      </p>
+
+      <div class="mock-switcher" role="group" aria-label="Choose mockup variant">
+        <button type="button" data-variant="v1" aria-controls="panel-v1" aria-pressed="true">
+          1. Option 1 (Baseline)
+        </button>
+        <button type="button" data-variant="v2" aria-controls="panel-v2" aria-pressed="false">
+          2. Icons + Quiet Badges
+        </button>
+        <button type="button" data-variant="v3" aria-controls="panel-v3" aria-pressed="false">
+          3. Icons + Badges + File Cues
+        </button>
+        <button type="button" data-variant="v4" aria-controls="panel-v4" aria-pressed="false">
+          4. Default + Coverage
+        </button>
+      </div>
+    </header>
+
+    <!-- MOCKUP 1: Option 1 as-is -->
+    <section id="panel-v1" aria-label="Mockup 1: Option 1 Baseline">
+      <p class="mock-variant-note">
+        <strong>Mockup 1 (Baseline):</strong> Plain text Default compatibility line with inline “+ 6 more”, followed by clean multi-select pills.
+      </p>
+      <div class="hero-card" data-builder="v1">
+        <div class="hero-card__top">
+          <p class="hero-card__title">Install in one command</p>
+          <p class="hero-card__req">(requires Node.js)</p>
+        </div>
+        <div class="cmd-bar">
+          <code class="cmd-bar__code" tabindex="0" role="textbox" aria-label="Install command">npx @spar-kit/install</code>
+          <button class="cmd-bar__copy" type="button">Copy</button>
+        </div>
+
+        <div class="compat-block">
+          <span class="compat-label">Default works with:</span>
+          GitHub Copilot, Codex, Cursor, Antigravity
+          <button class="compat-toggle" type="button" data-more-agents aria-expanded="false">+ 6 more</button>
+          <div class="compat-extra" hidden>
+            Also compatible with Default: Devin / Windsurf, OpenCode, JetBrains Junie, Warp, Cline, Zed, and other <code>AGENTS.md</code> + <code>.agents/skills/</code> agents.
+          </div>
+        </div>
+
+        <div class="pill-section">
+          <div class="pill-section__head">
+            <p class="pill-section__label">Add platform-specific layouts</p>
+            <p class="pill-section__hint">Select one or more</p>
+          </div>
+          <div class="pill-row" role="group" aria-label="Install targets">
+            <button class="target-pill" type="button" data-target="default" aria-pressed="true">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              Default
+            </button>
+            <button class="target-pill" type="button" data-target="claude" aria-pressed="false">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              Claude Code
+            </button>
+            <button class="target-pill" type="button" data-target="gemini" aria-pressed="false">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              Gemini / Antigravity
+            </button>
+            <button class="target-pill" type="button" data-target="cursor" aria-pressed="false">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              Cursor-native
+            </button>
+          </div>
+          <p class="summary-line" data-summary></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOCKUP 2: #1 (Monochrome icons) + #2 (Quiet Default brand badges) -->
+    <section id="panel-v2" aria-label="Mockup 2: Monochrome Icons and Quiet Badges" hidden>
+      <p class="mock-variant-note">
+        <strong>Mockup 2 (#1 + #2):</strong> Monochrome inline SVG brand marks on the top brands plus quiet informational badges for Default compatibility (clearly non-interactive vs. the bordered toggle pills below).
+      </p>
+      <div class="hero-card" data-builder="v2">
+        <div class="hero-card__top">
+          <p class="hero-card__title">Install in one command</p>
+          <p class="hero-card__req">(requires Node.js)</p>
+        </div>
+        <div class="cmd-bar">
+          <code class="cmd-bar__code" tabindex="0" role="textbox" aria-label="Install command">npx @spar-kit/install</code>
+          <button class="cmd-bar__copy" type="button">Copy</button>
+        </div>
+
+        <div class="compat-block">
+          <span class="compat-label">Default works with</span>
+          <div class="compat-badges-row" data-badge-list>
+            <span class="brand-badge">
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-copilot"/></svg>
+              GitHub Copilot
+            </span>
+            <span class="brand-badge">
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-codex"/></svg>
+              Codex
+            </span>
+            <span class="brand-badge">
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-cursor"/></svg>
+              Cursor
+            </span>
+            <span class="brand-badge">
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-antigravity"/></svg>
+              Antigravity
+            </span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Devin / Windsurf</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>OpenCode</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>JetBrains Junie</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Warp</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Cline</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Zed</span>
+            <button class="compat-toggle" type="button" data-more-badges aria-expanded="false">+ 6 more</button>
+          </div>
+        </div>
+
+        <div class="pill-section">
+          <div class="pill-section__head">
+            <p class="pill-section__label">Add platform-specific layouts</p>
+            <p class="pill-section__hint">Select one or more</p>
+          </div>
+          <div class="pill-row" role="group" aria-label="Install targets">
+            <button class="target-pill" type="button" data-target="default" aria-pressed="true">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              Default
+            </button>
+            <button class="target-pill" type="button" data-target="claude" aria-pressed="false">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-claude"/></svg>
+              Claude Code
+            </button>
+            <button class="target-pill" type="button" data-target="gemini" aria-pressed="false">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-gemini"/></svg>
+              Gemini / Antigravity
+            </button>
+            <button class="target-pill" type="button" data-target="cursor" aria-pressed="false">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-cursor"/></svg>
+              Cursor-native
+            </button>
+          </div>
+          <p class="summary-line" data-summary></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOCKUP 3: #1 + #2 + #3 (Brand-first pills with muted file/secondary cues) -->
+    <section id="panel-v3" aria-label="Mockup 3: Icons, Quiet Badges, and Brand-First Pills" hidden>
+      <p class="mock-variant-note">
+        <strong>Mockup 3 (#1 + #2 + #3):</strong> Adds brand-first typography with muted file/alias cues on the add-on pills so visitors immediately see both the brand and why each add-on exists.
+      </p>
+      <div class="hero-card" data-builder="v3">
+        <div class="hero-card__top">
+          <p class="hero-card__title">Install in one command</p>
+          <p class="hero-card__req">(requires Node.js)</p>
+        </div>
+        <div class="cmd-bar">
+          <code class="cmd-bar__code" tabindex="0" role="textbox" aria-label="Install command">npx @spar-kit/install</code>
+          <button class="cmd-bar__copy" type="button">Copy</button>
+        </div>
+
+        <div class="compat-block">
+          <span class="compat-label">Default works with</span>
+          <div class="compat-badges-row" data-badge-list>
+            <span class="brand-badge">
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-copilot"/></svg>
+              GitHub Copilot
+            </span>
+            <span class="brand-badge">
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-codex"/></svg>
+              Codex
+            </span>
+            <span class="brand-badge">
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-cursor"/></svg>
+              Grok Build / Cursor
+            </span>
+            <span class="brand-badge">
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-antigravity"/></svg>
+              Antigravity
+            </span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Devin / Windsurf</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>OpenCode</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>JetBrains Junie</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Warp</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Cline</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Zed</span>
+            <button class="compat-toggle" type="button" data-more-badges aria-expanded="false">+ 6 more</button>
+          </div>
+        </div>
+
+        <div class="pill-section">
+          <div class="pill-section__head">
+            <p class="pill-section__label">Add platform-specific layouts</p>
+            <p class="pill-section__hint">Select one or more</p>
+          </div>
+          <div class="pill-row" role="group" aria-label="Install targets">
+            <button class="target-pill" type="button" data-target="default" aria-pressed="true">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              <span class="target-pill__brand">Default</span>
+              <span class="target-pill__cue">AGENTS.md</span>
+            </button>
+            <button class="target-pill" type="button" data-target="claude" aria-pressed="false">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-claude"/></svg>
+              <span class="target-pill__brand">Claude Code</span>
+              <span class="target-pill__cue">CLAUDE.md</span>
+            </button>
+            <button class="target-pill" type="button" data-target="gemini" aria-pressed="false">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-gemini"/></svg>
+              <span class="target-pill__brand">Gemini</span>
+              <span class="target-pill__sub">/ Antigravity</span>
+              <span class="target-pill__cue">GEMINI.md</span>
+            </button>
+            <button class="target-pill" type="button" data-target="cursor" aria-pressed="false">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-cursor"/></svg>
+              <span class="target-pill__brand">Grok Build</span>
+              <span class="target-pill__sub">/ Cursor</span>
+              <span class="target-pill__cue">.cursor/skills</span>
+            </button>
+          </div>
+          <p class="summary-line" data-summary></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOCKUP 4: Default pill paired with what it works with + clean add-on pills -->
+    <section id="panel-v4" aria-label="Mockup 4: Default Paired With Coverage" hidden>
+      <p class="mock-variant-note">
+        <strong>Mockup 4 (Default Paired With Coverage):</strong> Places the <code>Default</code> toggle directly with the 10 platforms it covers (dimming the badges if toggled off), leaving only the 3 platform-specific add-ons below.
+      </p>
+      <div class="hero-card" data-builder="v4">
+        <div class="hero-card__top">
+          <p class="hero-card__title">Install in one command</p>
+          <p class="hero-card__req">(requires Node.js)</p>
+        </div>
+        <div class="cmd-bar">
+          <code class="cmd-bar__code" tabindex="0" role="textbox" aria-label="Install command">npx @spar-kit/install</code>
+          <button class="cmd-bar__copy" type="button">Copy</button>
+        </div>
+
+        <div class="default-group" data-default-group>
+          <div class="default-group__top">
+            <button class="target-pill" type="button" data-target="default" aria-pressed="true">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              <span class="target-pill__brand">Default</span>
+            </button>
+            <span class="default-group__verb">works with:</span>
+          </div>
+          <div class="compat-badges-row" data-badge-list>
+            <span class="brand-badge">
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-copilot"/></svg>
+              GitHub Copilot
+            </span>
+            <span class="brand-badge">
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-codex"/></svg>
+              Codex
+            </span>
+            <span class="brand-badge">
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-cursor"/></svg>
+              Grok Build / Cursor
+            </span>
+            <span class="brand-badge">
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-antigravity"/></svg>
+              Antigravity
+            </span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Devin / Windsurf</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>OpenCode</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>JetBrains Junie</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Warp</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Cline</span>
+            <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Zed</span>
+            <button class="compat-toggle" type="button" data-more-badges aria-expanded="false">+ 6 more</button>
+          </div>
+        </div>
+
+        <div class="pill-section">
+          <div class="pill-section__head">
+            <p class="pill-section__label">Platform-specific layouts</p>
+            <p class="pill-section__hint">Select any you use</p>
+          </div>
+          <div class="pill-row" role="group" aria-label="Platform-specific install targets">
+            <button class="target-pill" type="button" data-target="claude" aria-pressed="false">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-claude"/></svg>
+              <span class="target-pill__brand">Claude Code</span>
+            </button>
+            <button class="target-pill" type="button" data-target="gemini" aria-pressed="false">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-gemini"/></svg>
+              <span class="target-pill__brand">Gemini</span>
+              <span class="target-pill__sub">/ Antigravity</span>
+            </button>
+            <button class="target-pill" type="button" data-target="cursor" aria-pressed="false">
+              <span class="target-pill__check" aria-hidden="true">✓</span>
+              <svg class="brand-icon" aria-hidden="true"><use href="#icon-cursor"/></svg>
+              <span class="target-pill__brand">Grok Build</span>
+              <span class="target-pill__sub">/ Cursor</span>
+            </button>
+          </div>
+          <p class="summary-line" data-summary></p>
+        </div>
+      </div>
+    </section>
+
+    <p class="sr-only" id="live-status" aria-live="polite"></p>
+  </main>
+
+  <script>
+    const BASE_CMD = "npx @spar-kit/install";
+    const TARGET_ORDER = ["default", "claude", "gemini", "cursor"];
+    const TARGET_SKILLS = {
+      default: ".agents/skills/",
+      claude: ".claude/skills/",
+      gemini: ".agents/skills/",
+      cursor: ".cursor/skills/",
+    };
+
+    const liveStatus = document.getElementById("live-status");
+
+    function announce(msg) {
+      if (!liveStatus) return;
+      liveStatus.textContent = "";
+      window.setTimeout(() => { liveStatus.textContent = msg; }, 30);
+    }
+
+    function selectCode(node) {
+      const range = document.createRange();
+      range.selectNodeContents(node);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+    }
+
+    document.querySelectorAll("[data-builder]").forEach((card) => {
+      const codeNode = card.querySelector(".cmd-bar__code");
+      const copyBtn = card.querySelector(".cmd-bar__copy");
+      const summaryNode = card.querySelector("[data-summary]");
+      const defaultGroup = card.querySelector("[data-default-group]");
+      const targetButtons = Array.from(card.querySelectorAll("[data-target]"));
+
+      function render() {
+        const active = TARGET_ORDER.filter((flag) => {
+          const btn = targetButtons.find((b) => b.dataset.target === flag);
+          return btn && btn.getAttribute("aria-pressed") === "true";
+        });
+
+        if (defaultGroup) {
+          const defaultActive = active.includes("default") || active.length === 0;
+          defaultGroup.classList.toggle("is-inactive", !defaultActive);
+        }
+
+        const emitFlags =
+          active.length === 0 || (active.length === 1 && active[0] === "default")
+            ? []
+            : active;
+
+        codeNode.replaceChildren(
+          BASE_CMD,
+          ...emitFlags.flatMap((flag) => [
+            " ",
+            Object.assign(document.createElement("span"), {
+              className: "cmd-bar__flag",
+              textContent: `--${flag}`,
+            }),
+          ]),
+        );
+
+        const effective = active.length === 0 ? ["default"] : active;
+        const skillDirs = [...new Set(effective.map((f) => TARGET_SKILLS[f]))];
+        if (summaryNode) {
+          const prefix = active.length === 0 ? "Nothing selected — falls back to Default: " : "Installs skills to: ";
+          const nodes = [prefix];
+          skillDirs.forEach((dir, idx) => {
+            if (idx > 0) {
+              nodes.push(Object.assign(document.createElement("span"), {
+                className: "summary-sep",
+                textContent: "|",
+                ariaHidden: "true",
+              }));
+            }
+            nodes.push(Object.assign(document.createElement("code"), { textContent: dir }));
+          });
+          summaryNode.replaceChildren(...nodes);
+        }
+
+        copyBtn.textContent = "Copy";
+      }
+
+      targetButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.getAttribute("aria-pressed") !== "true";
+          btn.setAttribute("aria-pressed", String(next));
+          render();
+          announce(`Install command updated: ${codeNode.textContent}`);
+        });
+      });
+
+      const moreProseBtn = card.querySelector("[data-more-agents]");
+      if (moreProseBtn) {
+        const extra = card.querySelector(".compat-extra");
+        moreProseBtn.addEventListener("click", () => {
+          const open = moreProseBtn.getAttribute("aria-expanded") !== "true";
+          moreProseBtn.setAttribute("aria-expanded", String(open));
+          extra.hidden = !open;
+          moreProseBtn.textContent = open ? "Show less" : "+ 6 more";
+        });
+      }
+
+      const moreBadgesBtn = card.querySelector("[data-more-badges]");
+      if (moreBadgesBtn) {
+        const extraBadges = card.querySelectorAll("[data-extra-badge]");
+        moreBadgesBtn.addEventListener("click", () => {
+          const open = moreBadgesBtn.getAttribute("aria-expanded") !== "true";
+          moreBadgesBtn.setAttribute("aria-expanded", String(open));
+          extraBadges.forEach((b) => { b.hidden = !open; });
+          moreBadgesBtn.textContent = open ? "Show less" : "+ 6 more";
+        });
+      }
+
+      let resetTimer;
+      copyBtn.addEventListener("click", async () => {
+        window.clearTimeout(resetTimer);
+        const text = codeNode.textContent || BASE_CMD;
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = "Copied";
+          announce("Install command copied to clipboard.");
+        } catch {
+          selectCode(codeNode);
+          copyBtn.textContent = "Selected";
+          announce("Command selected.");
+        }
+        resetTimer = window.setTimeout(() => { copyBtn.textContent = "Copy"; }, 1800);
+      });
+
+      codeNode.addEventListener("click", () => selectCode(codeNode));
+      codeNode.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectCode(codeNode);
+        }
+      });
+
+      render();
+    });
+
+    const variantBtns = document.querySelectorAll("[data-variant]");
+    variantBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        variantBtns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute("aria-pressed", String(active));
+          document.getElementById(b.getAttribute("aria-controls")).hidden = !active;
+        });
+      });
+    });
+  </script>
+</body>
+</html>

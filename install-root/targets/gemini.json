@@ -1,8 +1,8 @@
 {
   "entries": [
     {
-      "from": "AGENTS.md",
-      "to": "AGENTS.md",
+      "from": "GEMINI.md",
+      "to": "GEMINI.md",
       "kind": "file",
       "policy": "managed_block"
     },

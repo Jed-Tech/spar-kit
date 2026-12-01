@@ -13,21 +13,30 @@ View the product homepage: [https://jed-tech.github.io/spar-kit/](https://jed-te
 Choose the install type that matches the repo-local layout you want:
 
 - `npx @spar-kit/install`
-  General SPAR layout. Works with most AI agent platforms.
-- `npx @spar-kit/install --cursor`
-  Use when you want the Cursor-native SPAR layout.
+  Default layout (`AGENTS.md` + `.agents/skills/`). Works out of the box with Codex,
+  GitHub Copilot, Grok Build / Cursor, OpenCode, Devin / Windsurf, Antigravity,
+  JetBrains Junie, Warp, Cline, Zed, and other agents that follow `AGENTS.md` and
+  `.agents/skills/`.
+- `npx @spar-kit/install --default`
+  Explicit flag for the Default layout (useful when combining multiple targets).
 - `npx @spar-kit/install --claude`
-  Use when you want the Claude-native SPAR layout.
+  Use when you want the Claude-native SPAR layout (`CLAUDE.md` + `.claude/skills/`).
+- `npx @spar-kit/install --gemini`
+  Use for Gemini CLI / Antigravity (`GEMINI.md` + `.agents/skills/`).
+- `npx @spar-kit/install --cursor`
+  Use when you want the Grok Build / Cursor-native SPAR layout (`AGENTS.md` + `.cursor/skills/`).
+- `npx @spar-kit/install --windsurf`
+  Works with Devin / Windsurf. Same repo-local layout as Default.
 - `npx @spar-kit/install --codex`
   Works with Codex. Same repo-local layout as Default.
 - `npx @spar-kit/install --copilot`
   Works with Copilot. Same repo-local layout as Default.
-- `npx @spar-kit/install --windsurf`
-  Works with Windsurf. Same repo-local layout as Default.
-- `npx @spar-kit/install --gemini`
-  Works with Gemini. Same repo-local layout as Default.
 - `npx @spar-kit/install --opencode`
   Works with OpenCode. Same repo-local layout as Default.
+
+You can pass multiple flags in one command to install multiple layouts in the same
+repository (for example, `npx @spar-kit/install --default --claude` or
+`npx @spar-kit/install --default --gemini`).
 
 ## Immediate next step
 
@@ -140,9 +149,9 @@ Core workflow and initialization are implemented as agent skills:
 
 Project-local skill locations:
 
-- Codex: `.agents/skills/`
-- Cursor: `.agents/skills/`
-- Claude Code: `.claude/skills/`
+- Default (Codex, Copilot, Grok Build / Cursor, OpenCode, Devin / Windsurf, Gemini / Antigravity, JetBrains Junie, Warp, Cline, Zed): `.agents/skills/`
+- Grok Build / Cursor-native (`--cursor`): `.cursor/skills/`
+- Claude Code (`--claude`): `.claude/skills/`
 
 Copy or symlink each skill directory into your agent's supported skills location if needed,
 following your tool's documentation.

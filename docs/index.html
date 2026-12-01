@@ -18,6 +18,29 @@
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
+    <svg xmlns="http://www.w3.org/2000/svg" hidden aria-hidden="true">
+      <symbol id="icon-copilot" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 3.2c-4.1 0-7.2 1.8-8.6 4.6-.6 1.2-.9 2.6-.9 4v2.6c0 2.2 1.6 4.1 3.8 4.5l2 .4c1.6.3 3.2-.6 3.7-2.2.5 1.6 2.1 2.5 3.7 2.2l2-.4c2.2-.4 3.8-2.3 3.8-4.5v-2.6c0-1.4-.3-2.8-.9-4C19.2 5 16.1 3.2 12 3.2zm-3.8 6.8c1.5 0 2.7 1.2 2.7 2.7s-1.2 2.7-2.7 2.7-2.7-1.2-2.7-2.7S6.7 10 8.2 10zm7.6 0c1.5 0 2.7 1.2 2.7 2.7s-1.2 2.7-2.7 2.7-2.7-1.2-2.7-2.7 1.2-2.7 2.7-2.7z"/>
+      </symbol>
+      <symbol id="icon-codex" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M22.28 9.82a5.98 5.98 0 0 0-.52-4.91 6.05 6.05 0 0 0-6.51-2.9A6.07 6.07 0 0 0 4.98 4.18a5.98 5.98 0 0 0-4 2.9 6.05 6.05 0 0 0 .74 7.1 5.98 5.98 0 0 0 .51 4.91 6.05 6.05 0 0 0 6.51 2.9 5.98 5.98 0 0 0 4.5 2.01 6.06 6.06 0 0 0 5.77-4.21 5.99 5.99 0 0 0 4-2.9 6.06 6.06 0 0 0-.73-7.07zm-9.02 12.6a4.48 4.48 0 0 1-2.88-1.04l.14-.08 4.78-2.76a.8.8 0 0 0 .39-.68v-6.74l2.02 1.17a.07.07 0 0 1 .04.05v5.58a4.5 4.5 0 0 1-4.49 4.5zm-9.66-4.13a4.47 4.47 0 0 1-.54-3.01l.14.09 4.78 2.76a.77.77 0 0 0 .78 0l5.84-3.37v2.33a.08.08 0 0 1-.03.06l-4.84 2.79a4.5 4.5 0 0 1-6.13-1.65zM2.34 7.9a4.49 4.49 0 0 1 2.37-1.97V11.6a.77.77 0 0 0 .39.68l5.81 3.35-2.02 1.17a.08.08 0 0 1-.07 0l-4.83-2.79A4.5 4.5 0 0 1 2.34 7.9zm16.6 3.86-5.84-3.37 2.02-1.17a.08.08 0 0 1 .07 0l4.83 2.79a4.49 4.49 0 0 1-.68 8.1v-5.67a.79.79 0 0 0-.4-.68zm2.01-3.02-.14-.09-4.77-2.78a.78.78 0 0 0-.79 0L9.41 9.23V6.9a.07.07 0 0 1 .03-.06l4.83-2.79a4.5 4.5 0 0 1 6.68 4.66zM8.31 12.86l-2.02-1.16a.08.08 0 0 1-.04-.06V6.07a4.5 4.5 0 0 1 7.38-3.45l-.14.08-4.78 2.76a.8.8 0 0 0-.4.68zm1.1-2.37 2.6-1.5 2.6 1.5v3l-2.6 1.5-2.6-1.5z"/>
+      </symbol>
+      <symbol id="icon-cursor" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 2 20.66 7v10L12 22 3.34 17V7L12 2zm0 2.3L5.34 8.15v7.7L12 19.7l6.66-3.85v-7.7L12 4.3z"/>
+        <path fill="currentColor" d="M12 5.4 17.7 8.7 12 12 6.3 8.7 12 5.4z" opacity="0.75"/>
+        <path fill="currentColor" d="M12 12l5.7-3.3v6.6L12 18.6V12z" opacity="0.45"/>
+      </symbol>
+      <symbol id="icon-antigravity" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M19.86 19.65c1.18.88 2.94.29 1.32-1.32-4.85-4.71-3.82-15.44-9.12-15.44S7.79 13.62 2.94 18.33c-1.76 1.76.15 2.21 1.32 1.32 4.56-3.09 4.26-8.53 7.79-8.53s3.24 5.44 7.81 8.53z"/>
+      </symbol>
+      <symbol id="icon-claude" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 1.8l1.65 6.9 5.55-4.35-3.3 6.3 6.9 1.35-6.9 1.35 3.3 6.3-5.55-4.35L12 22.2l-1.65-6.9-5.55 4.35 3.3-6.3-6.9-1.35 6.9-1.35-3.3-6.3 5.55 4.35L12 1.8z"/>
+      </symbol>
+      <symbol id="icon-gemini" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M12 1.8c.9 5.25 4.95 9.3 10.2 10.2-5.25.9-9.3 4.95-10.2 10.2-.9-5.25-4.95-9.3-10.2-10.2C7.05 11.1 11.1 7.05 12 1.8z"/>
+      </symbol>
+    </svg>
+
     <div class="page-shell">
       <header class="site-header">
         <nav class="top-nav" aria-label="Primary">
@@ -68,9 +91,7 @@
                   tabindex="0"
                   role="textbox"
                   aria-label="Install command. Click to select the full command."
-                >
-                  npx @spar-kit/install
-                </code>
+                >npx @spar-kit/install</code>
                 <button
                   class="copy-button"
                   type="button"
@@ -81,96 +102,97 @@
                   Copy
                 </button>
               </div>
-              <div class="command-card__chooser" aria-label="Choose install type" role="group">
-                <button
-                  class="install-option is-selected"
-                  type="button"
-                  data-install-option
-                  data-command="npx @spar-kit/install"
-                  data-description="Recommended default. Works with most AI agent platforms."
-                  aria-pressed="true"
-                >
-                  Default
-                </button>
-                <button
-                  class="install-option"
-                  type="button"
-                  data-install-option
-                  data-command="npx @spar-kit/install --cursor"
-                  data-description="Use when you want the Cursor-native SPAR layout."
-                  aria-pressed="false"
-                >
-                  Cursor
-                </button>
-                <button
-                  class="install-option"
-                  type="button"
-                  data-install-option
-                  data-command="npx @spar-kit/install --claude"
-                  data-description="Use when you want the Claude-native SPAR layout."
-                  aria-pressed="false"
-                >
-                  Claude
-                </button>
-                <button
-                  class="install-option"
-                  type="button"
-                  data-install-option
-                  data-command="npx @spar-kit/install --codex"
-                  data-description="Works with Codex. Same repo-local layout as Default."
-                  aria-pressed="false"
-                >
-                  Codex
-                </button>
-              </div>
-              <details class="more-targets">
-                <summary>More agents</summary>
-                <div class="more-targets__grid" role="group" aria-label="Additional install targets">
+
+              <div class="default-group" data-default-group>
+                <div class="default-group__top">
                   <button
-                    class="install-option install-option--subtle"
+                    class="target-pill"
                     type="button"
-                    data-install-option
-                    data-command="npx @spar-kit/install --copilot"
-                    data-description="Works with Copilot. Same repo-local layout as Default."
-                    aria-pressed="false"
+                    data-target="default"
+                    aria-pressed="true"
                   >
-                    Copilot
+                    <span class="target-pill__check" aria-hidden="true">✓</span>
+                    <span class="target-pill__brand">Default</span>
                   </button>
+                  <span class="default-group__verb">works with:</span>
+                </div>
+                <div class="compat-badges-row" data-badge-list>
+                  <span class="brand-badge">
+                    <svg class="brand-icon" aria-hidden="true"><use href="#icon-copilot" /></svg>
+                    GitHub Copilot
+                  </span>
+                  <span class="brand-badge">
+                    <svg class="brand-icon" aria-hidden="true"><use href="#icon-codex" /></svg>
+                    Codex
+                  </span>
+                  <span class="brand-badge">
+                    <svg class="brand-icon" aria-hidden="true"><use href="#icon-cursor" /></svg>
+                    Grok Build / Cursor
+                  </span>
+                  <span class="brand-badge">
+                    <svg class="brand-icon" aria-hidden="true"><use href="#icon-antigravity" /></svg>
+                    Antigravity
+                  </span>
+                  <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Devin / Windsurf</span>
+                  <span class="brand-badge brand-badge--extra" data-extra-badge hidden>OpenCode</span>
+                  <span class="brand-badge brand-badge--extra" data-extra-badge hidden>JetBrains Junie</span>
+                  <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Warp</span>
+                  <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Cline</span>
+                  <span class="brand-badge brand-badge--extra" data-extra-badge hidden>Zed</span>
                   <button
-                    class="install-option install-option--subtle"
+                    class="compat-toggle"
                     type="button"
-                    data-install-option
-                    data-command="npx @spar-kit/install --windsurf"
-                    data-description="Works with Windsurf. Same repo-local layout as Default."
-                    aria-pressed="false"
+                    data-more-badges
+                    aria-expanded="false"
                   >
-                    Windsurf
-                  </button>
-                  <button
-                    class="install-option install-option--subtle"
-                    type="button"
-                    data-install-option
-                    data-command="npx @spar-kit/install --gemini"
-                    data-description="Works with Gemini. Same repo-local layout as Default."
-                    aria-pressed="false"
-                  >
-                    Gemini
-                  </button>
-                  <button
-                    class="install-option install-option--subtle"
-                    type="button"
-                    data-install-option
-                    data-command="npx @spar-kit/install --opencode"
-                    data-description="Works with OpenCode. Same repo-local layout as Default."
-                    aria-pressed="false"
-                  >
-                    OpenCode
+                    + 6 more
                   </button>
                 </div>
-              </details>
-              <p class="command-card__guidance" id="install-guidance">
-                Recommended default. Works with most AI agent platforms.
-              </p>
+              </div>
+
+              <div class="pill-section">
+                <div class="pill-section__head">
+                  <p class="pill-section__label">Platform-specific layouts</p>
+                  <p class="pill-section__hint">Select any you use</p>
+                </div>
+                <div class="pill-row" role="group" aria-label="Platform-specific install targets">
+                  <button
+                    class="target-pill"
+                    type="button"
+                    data-target="claude"
+                    aria-pressed="false"
+                  >
+                    <span class="target-pill__check" aria-hidden="true">✓</span>
+                    <svg class="brand-icon" aria-hidden="true"><use href="#icon-claude" /></svg>
+                    <span class="target-pill__brand">Claude Code</span>
+                  </button>
+                  <button
+                    class="target-pill"
+                    type="button"
+                    data-target="gemini"
+                    aria-pressed="false"
+                  >
+                    <span class="target-pill__check" aria-hidden="true">✓</span>
+                    <svg class="brand-icon" aria-hidden="true"><use href="#icon-gemini" /></svg>
+                    <span class="target-pill__brand">Gemini</span>
+                    <span class="target-pill__sub">/ Antigravity</span>
+                  </button>
+                  <button
+                    class="target-pill"
+                    type="button"
+                    data-target="cursor"
+                    aria-pressed="false"
+                  >
+                    <span class="target-pill__check" aria-hidden="true">✓</span>
+                    <svg class="brand-icon" aria-hidden="true"><use href="#icon-cursor" /></svg>
+                    <span class="target-pill__brand">Grok Build</span>
+                    <span class="target-pill__sub">/ Cursor</span>
+                  </button>
+                </div>
+                <p class="summary-line" id="install-summary">
+                  Installs skills to: <code>.agents/skills/</code>
+                </p>
+              </div>
             </div>
           </div>
 

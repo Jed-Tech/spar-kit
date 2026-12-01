@@ -90,7 +90,7 @@ test("clean Claude install: native Claude layout is installed without general .a
 
     const claude = await readFile(join(dir, "CLAUDE.md"), "utf8");
     assert.match(claude, /<!--\s*spar-kit:start\s*-->/);
-    assert.match(claude, /spar-specify/);
+    assert.equal(claude, await readPayload("CLAUDE.md"));
     assert.equal(await pathExists(join(dir, "AGENTS.md")), false);
     assert.equal(await pathExists(join(dir, ".agents")), false);
 
@@ -103,6 +103,40 @@ test("clean Claude install: native Claude layout is installed without general .a
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
+});
+
+test("clean Gemini install: GEMINI.md and .agents/skills are installed without AGENTS.md or CLAUDE.md", async () => {
+  const dir = await mktemp("spar-gemini-");
+  try {
+    await runInstall({ targetDir: dir, targets: ["gemini"] });
+
+    const gemini = await readFile(join(dir, "GEMINI.md"), "utf8");
+    assert.match(gemini, /<!--\s*spar-kit:start\s*-->/);
+    assert.equal(gemini, await readPayload("GEMINI.md"));
+    assert.equal(await pathExists(join(dir, "AGENTS.md")), false);
+    assert.equal(await pathExists(join(dir, "CLAUDE.md")), false);
+
+    const skills = await readdir(join(dir, ".agents", "skills"));
+    for (const name of ["spar-init", "spar-specify", "spar-plan", "spar-act", "spar-retain"]) {
+      assert(skills.includes(name), `missing Gemini skill ${name}`);
+      await readFile(join(dir, ".agents", "skills", name, "SKILL.md"), "utf8");
+    }
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("managed instruction blocks match across AGENTS.md, CLAUDE.md, and GEMINI.md", async () => {
+  const extract = (text) =>
+    text
+      .replace(/\r\n/g, "\n")
+      .match(/<!--\s*spar-kit:start\s*-->[\s\S]*?<!--\s*spar-kit:end\s*-->/)?.[0];
+  const agentsBlock = extract(await readPayload("AGENTS.md"));
+  const claudeBlock = extract(await readPayload("CLAUDE.md"));
+  const geminiBlock = extract(await readPayload("GEMINI.md"));
+  assert.ok(agentsBlock);
+  assert.equal(claudeBlock, agentsBlock);
+  assert.equal(geminiBlock, agentsBlock);
 });
 
 test("clean Codex install: explicit Codex target matches .agents layout", async () => {
@@ -141,13 +175,14 @@ test("multi-target install: Claude and Cursor layouts both materialize when both
 const lifecycleTargets = [
   [], ["codex"], ["claude"], ["cursor"], ["copilot"],
   ["windsurf"], ["gemini"], ["opencode"], ["claude", "cursor"],
+  ["general", "claude"], ["general", "gemini"],
 ];
 
 for (const targets of lifecycleTargets) {
   test(`target lifecycle: ${targets.join(" + ") || "general"}`, async () => {
     const dir = await mktemp("spar-lifecycle-");
     const surfaces = (targets.length ? targets : ["general"]).map((target) => ({
-      instruction: target === "claude" ? "CLAUDE.md" : "AGENTS.md",
+      instruction: target === "claude" ? "CLAUDE.md" : target === "gemini" ? "GEMINI.md" : "AGENTS.md",
       skills: target === "claude" ? ".claude/skills" : target === "cursor" ? ".cursor/skills" : ".agents/skills",
     }));
     try {
@@ -161,6 +196,8 @@ for (const targets of lifecycleTargets) {
             await readPayload(join("skills", skill, "SKILL.md")),
           );
         }
+      }
+      for (const { instruction, skills } of surfaces) {
         await writeFile(join(dir, instruction), "<!-- spar-kit:start -->\nCheck .spar-kit/.local/tools.yaml\n<!-- spar-kit:end -->\n\n# User guidance\nKeep this content.\n", "utf8");
         await writeFile(join(dir, skills, "spar-init", "SKILL.md"), "old init\n", "utf8");
         await mkdir(join(dir, skills, "user-custom"), { recursive: true });
@@ -332,6 +369,58 @@ test("CLI stdout: explicit target install reports installed targets", async () =
       { encoding: "utf8" },
     );
     assert.match(stdout, /^Outcome: Success\r?\n\r?\nInstalled targets: claude, cursor\r?\n/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("CLI: --default alone installs general layout and reports general", async () => {
+  const dir = await mktemp("spar-cli-default-");
+  try {
+    const { stdout } = await execFileP(
+      process.execPath,
+      [binCli, dir, "--default"],
+      { encoding: "utf8" },
+    );
+    assert.match(stdout, /^Outcome: Success\r?\n\r?\nInstalled targets: general\r?\n/);
+    assert.equal(await pathExists(join(dir, "AGENTS.md")), true);
+    assert.equal(await pathExists(join(dir, ".agents", "skills", "spar-init", "SKILL.md")), true);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("CLI: --default --claude installs both general and Claude layouts", async () => {
+  const dir = await mktemp("spar-cli-default-claude-");
+  try {
+    const { stdout } = await execFileP(
+      process.execPath,
+      [binCli, dir, "--default", "--claude"],
+      { encoding: "utf8" },
+    );
+    assert.match(stdout, /^Outcome: Success\r?\n\r?\nInstalled targets: general, claude\r?\n/);
+    assert.equal(await pathExists(join(dir, "AGENTS.md")), true);
+    assert.equal(await pathExists(join(dir, ".agents", "skills", "spar-init", "SKILL.md")), true);
+    assert.equal(await pathExists(join(dir, "CLAUDE.md")), true);
+    assert.equal(await pathExists(join(dir, ".claude", "skills", "spar-init", "SKILL.md")), true);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+test("CLI: --default --gemini installs AGENTS.md, GEMINI.md, and .agents/skills", async () => {
+  const dir = await mktemp("spar-cli-default-gemini-");
+  try {
+    const { stdout } = await execFileP(
+      process.execPath,
+      [binCli, dir, "--default", "--gemini"],
+      { encoding: "utf8" },
+    );
+    assert.match(stdout, /^Outcome: Success\r?\n\r?\nInstalled targets: general, gemini\r?\n/);
+    assert.equal(await pathExists(join(dir, "AGENTS.md")), true);
+    assert.equal(await pathExists(join(dir, "GEMINI.md")), true);
+    assert.equal(await pathExists(join(dir, ".agents", "skills", "spar-init", "SKILL.md")), true);
+    assert.equal(stdout.includes("Notes:"), false);
   } finally {
     await rm(dir, { recursive: true, force: true });
   }
