@@ -1,8 +1,6 @@
 # Agent instructions
 
 <!-- spar-kit:start -->
-- Use repo-defined commands in `justfile` and repo scripts as the default approach. Check relevant local tools as needed for the task.
-
 SPAR workflow:
 - SPAR work is tracked in `specs/` (`active/` and `completed/`).
 - SPAR is the source of truth for planning, execution, and documentation.

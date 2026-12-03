@@ -13,6 +13,4 @@ This directory holds **change folders** for SPAR work. Each subfolder under a st
 
 In each change folder, the spec file is **`<change-name>_spec.md`** (underscore before `spec.md`; spelling matches the folder). **`plan.md`** keeps that name.
 
-**Planning and implementation** ( **spar-plan** / **spar-act** ) use **`specs/active/<change-name>/`**.
-
-See the root [`README.md`](../README.md) for the SPAR phases and how they relate to **`active/`** and **`completed/`**.
+Use the SPAR skills for phase guidance: `spar-specify`, `spar-plan`, `spar-act`, and `spar-retain`.
